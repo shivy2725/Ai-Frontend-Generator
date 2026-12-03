@@ -379,7 +379,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </div>
             </div>
             <div className="text-center mt-2 flex items-center justify-center gap-2">
-                <span className="text-[10px] text-lovable-textDim">Gemini 2.5 Flash can make mistakes. Check important info.</span>
+                <span className="text-[10px] text-lovable-textDim">Ollama can make mistakes. Check important info.</span>
             </div>
         </div>
       </div>

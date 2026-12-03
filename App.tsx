@@ -27,12 +27,12 @@ const App: React.FC = () => {
   // Right Sidebar & Settings
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);
   const [runSettings, setRunSettings] = useState<RunSettings>({
-    model: 'gemini-2.5-flash',
-    temperature: 1,
+    model: 'qwen2.5-coder:7b',
+    temperature: 0.7,
     topP: 0.95,
     topK: 40,
     maxOutputTokens: 8192
-  });
+});
   
   // Create New Menu State
   const [isCreateMenuOpen, setIsCreateMenuOpen] = useState(false);
@@ -140,9 +140,7 @@ const App: React.FC = () => {
         console.error("Failed to send message", error);
         
         // Show specific error if available (e.g. missing API key)
-        const errorMessage = error.message && (error.message.includes('API Key') || error.message.includes('API key')) 
-            ? `Error: ${error.message}`
-            : 'Error: Failed to connect. Please check your API key or internet connection.';
+        const errorMessage = `Error: ${error.message || String(error)}`;
             
         setMessages((prev) => [
             ...prev,
@@ -296,7 +294,7 @@ const App: React.FC = () => {
           </div>
           
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-             <span className="text-sm font-bold text-lovable-text tracking-wide opacity-90">LOVABLE</span>
+             <span className="text-sm font-bold text-lovable-text tracking-wide opacity-90">AI-Frontend-Generator</span>
           </div>
           
           <div className="flex items-center gap-3">
